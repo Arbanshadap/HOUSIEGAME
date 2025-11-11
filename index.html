@@ -1,0 +1,383 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1">&lt;title&gt;Housie / Tambola — Simple Web Game&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:18px;background:#f6f8fb;color:#111}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>h1{font-size:20px;margin:0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.controls{display:flex;gap:8px;align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button{padding:8px 12px;border-radius:8px;border:1px solid #cfd8e3;background:white;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button.primary{background:#0047b3;color:white;border:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.caller{display:flex;align-items:center;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#calledList{max-height:120px;overflow:auto;padding:8px;border-radius:8px;background:white;border:1px solid #e0e6ef}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#bigNumber{font-size:48px;font-weight:700;min-width:110px;text-align:center}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ticket-row{display:flex;gap:4px;margin-bottom:6px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cell{width:44px;height:44px;border-radius:6px;border:1px solid #cfd8e3;background:white;display:flex;align-items:center;justify-content:center;font-weight:600}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.blank{background:transparent;border:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.marked{background:#e0f3ff;text-decoration:line-through;color:#0077cc}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tickets{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ticket{padding:10px;border-radius:10px;background:white;border:1px solid #e0e6ef;box-shadow:0 2px 6px rgba(20,30,60,0.03)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ticket h3{margin:0 0 8px 0;font-size:14px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.status{margin-top:8px;font-size:13px;color:#155724}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>label{font-size:13px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input[type=number]{width:64px;padding:6px;border-radius:6px;border:1px solid #d0d8e8}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer{margin-top:18px;font-size:13px;color:#555}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.small{font-size:12px;color:#555}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Housie / Tambola — Simple Web Game&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Tickets: &lt;input id="ticketCount" type="number" value="2" min="1" max="12"&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="genTickets" class="primary"&gt;Generate Tickets&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section class="caller"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex;align-items:center;gap:12px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="startBtn" class="primary"&gt;Start / Shuffle&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="callBtn"&gt;Call Next&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="resetBtn"&gt;Reset&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="margin-top:10px;display:flex;gap:14px;align-items:center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="bigNumber"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="small"&gt;Called numbers&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="calledList"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;section style="margin-top:18px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style="display:flex;align-items:center;gap:14px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="autoCall"&gt;Auto call 1/sec (5 times)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="clearMarks"&gt;Clear Marks&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="small"&gt;Click any number on a ticket to mark/unmark it.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="tickets" id="ticketsContainer"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="small"&gt;This is a lightweight single-page Housie game. Use GitHub Pages to host it free (drop this file as index.html).&lt;/div&gt;</p>
+<p class="p1">&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* ----- Utilities for Tambola ticket generation ----- */</p>
+<p class="p2"><br></p>
+<p class="p1">/* Column ranges: 1-9,10-19,...,80-90 */</p>
+<p class="p1">const colRanges = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>[1,9],[10,19],[20,29],[30,39],[40,49],[50,59],[60,69],[70,79],[80,90]</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }</p>
+<p class="p2"><br></p>
+<p class="p1">function sampleNFromRange(min,max,n){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pool=[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=min;i&lt;=max;i++) pool.push(i);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// shuffle and take n</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=pool.length-1;i&gt;0;i--){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const j=Math.floor(Math.random()*(i+1));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[pool[i],pool[j]]=[pool[j],pool[i]];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return pool.slice(0,n).sort((x,y)=&gt;x-y);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Generate one realistic 3x9 ticket with 15 numbers */</p>
+<p class="p1">function generateTicket(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Start with 1 number in each column (9) then distribute 6 extra counts, max 3 per column</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const counts = Array(9).fill(1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let extra = 6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>while(extra&gt;0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const col = Math.floor(Math.random()*9);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(counts[col] &lt; 3){ counts[col]++; extra--; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Now pick numbers for each column</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const colsNumbers = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let c=0;c&lt;9;c++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const [mn,mx] = colRanges[c];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const need = counts[c];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>colsNumbers[c] = sampleNFromRange(mn,mx,need);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Place into 3 rows: each row must have exactly 5 numbers, and each cell at most 1 per column.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rows = [[],[],[]]; // each will become array of 9 entries (number or null)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// initialize with nulls</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;3;r++) rows[r]=Array(9).fill(null);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rowCounts = [0,0,0];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// For each column, assign its numbers to distinct rows. Choose rows that currently have fewer numbers to balance.</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let c=0;c&lt;9;c++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const nums = colsNumbers[c].slice(); // ascending</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// For each number, choose a row</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nums.forEach(num=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// choose a row with rowCounts &lt; 5 and that doesn't yet have a number in this column</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Prefer rows with smaller count</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const choices = [0,1,2].filter(r =&gt; rowCounts[r] &lt; 5);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices.sort((a,b)=&gt;rowCounts[a]-rowCounts[b]); // ascending by current count</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// from top few, pick one at random</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let chosen = choices[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// but if choices length&gt;1, sometimes pick randomly among the first two to add variety</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(choices.length&gt;1){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>chosen = Math.random() &lt; 0.5 ? choices[0] : choices[1];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rows[chosen][c] = num;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rowCounts[chosen]++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// If any row doesn't have exactly 5 numbers, fix by moving blanks/numbers (rare but handle)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;3;r++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(rowCounts[r] &gt; 5){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// remove extra from rightmost columns that have numbers</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let removeCount = rowCounts[r]-5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for(let c=8;c&gt;=0 &amp;&amp; removeCount&gt;0;c--){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(rows[r][c] !== null){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// try move to another row that has &lt;5 and column empty</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const target = [0,1,2].find(rr =&gt; rr!==r &amp;&amp; rowCounts[rr] &lt; 5 &amp;&amp; rows[rr][c]===null);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(target !== undefined){</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows[target][c] = rows[r][c];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows[r][c] = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rowCounts[target]++; rowCounts[r]--; removeCount--;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if(rowCounts[r] &lt; 5){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// try to pull numbers from columns where other rows have &gt;1 number</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let need = 5 - rowCounts[r];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for(let c=0;c&lt;9 &amp;&amp; need&gt;0;c++){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(rows[r][c] === null){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const donor = [0,1,2].find(rr =&gt; rr!==r &amp;&amp; rowCounts[rr] &gt; 5 &amp;&amp; rows[rr][c] !== null);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(donor !== undefined){</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows[r][c] = rows[donor][c];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows[donor][c] = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rowCounts[r]++; rowCounts[donor]--; need--;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Final check: if still not balanced, fallback: regenerate</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(rowCounts.some(cnt=&gt;cnt!==5)){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return generateTicket(); // try again (rare)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Return ticket as 3x9 array of numbers/null</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return rows;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ----- Caller logic ----- */</p>
+<p class="p1">let pool = [];</p>
+<p class="p1">let called = [];</p>
+<p class="p1">let shufflePool = [];</p>
+<p class="p1">function startShuffle(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pool = Array.from({length:90},(_,i)=&gt;i+1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>shufflePool = pool.slice();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=shufflePool.length-1;i&gt;0;i--){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const j=Math.floor(Math.random()*(i+1));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[shufflePool[i],shufflePool[j]]=[shufflePool[j],shufflePool[i]];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>called = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateUI();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function callNext(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!shufflePool || shufflePool.length===0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert("Start / Shuffle first or all numbers have been called.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const n = shufflePool.shift();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>called.unshift(n); // show newest first</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('bigNumber').innerText = n;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateCalledList();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>markCalledOnTickets(n);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ----- Tickets rendering &amp; interactions ----- */</p>
+<p class="p1">const tickets = []; // array of {id, grid(3x9), marks:Set, earlyFiveClaimed:boolean, lineClaimedRows:Set, fullHouseClaimed:boolean}</p>
+<p class="p2"><br></p>
+<p class="p1">function createTickets(count){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tickets.length = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;count;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const grid = generateTicket(); // 3x9</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tickets.push({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: 'T' + (i+1),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>marks: new Set(),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>earlyFiveClaimed: false,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lineClaimedRows: new Set(),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fullHouseClaimed: false</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderTickets();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Render tickets to DOM */</p>
+<p class="p1">function renderTickets(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const container = document.getElementById('ticketsContainer');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tickets.forEach((t,idx)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.className='ticket';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.dataset.idx = idx;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const title = document.createElement('h3');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>title.innerText = 'Ticket ' + (idx+1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.appendChild(title);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// grid</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let r=0;r&lt;3;r++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rowDiv = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rowDiv.className='ticket-row';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for(let c=0;c&lt;9;c++){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cell = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cell.className='cell';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const val = t.grid[r][c];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(val === null){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cell.classList.add('blank');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cell.innerText='';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cell.innerText = val;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// mark if already called and user marked</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(t.marks.has(val)) cell.classList.add('marked');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// click to toggle mark</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cell.addEventListener('click', ()=&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(val===null) return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(t.marks.has(val)) t.marks.delete(val);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>else t.marks.add(val);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderTickets();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>checkClaims(t);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rowDiv.appendChild(cell);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.appendChild(rowDiv);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// status area</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const status = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>status.className='status';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mm = Array.from(t.marks).sort((a,b)=&gt;a-b).join(', ');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>status.innerHTML = `&lt;div class="small"&gt;Marked: ${t.marks.size} (${mm || '-'})&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="small"&gt;Claims: ${[...t.lineClaimedRows].map(r=&gt;'Row'+(r+1)).join(', ') || '-'} ${t.earlyFiveClaimed ? ' | Early Five' : ''} ${t.fullHouseClaimed ? ' | Full House' : ''}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.appendChild(status);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* When a number is called, optionally auto-mark numbers that match (users might want manual marking) */</p>
+<p class="p1">function markCalledOnTickets(number){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// For convenience, do NOT auto-mark — let user click. But we can highlight called numbers visually by showing them in tickets (they're not marked class unless user clicked)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderTickets();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Update the called list display */</p>
+<p class="p1">function updateCalledList(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el = document.getElementById('calledList');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.innerHTML = called.map(n=&gt;`&lt;span style="display:inline-block;width:30px;text-align:center;font-weight:700"&gt;${n}&lt;/span&gt;`).join('');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* UI update for big number etc. */</p>
+<p class="p1">function updateUI(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('bigNumber').innerText = shufflePool &amp;&amp; shufflePool.length &lt; 90 ? (called[0] || '—') : '—';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateCalledList();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Check claims (line, early five, full house) for a ticket after marks change */</p>
+<p class="p1">function checkClaims(ticket){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Early Five: first time ticket.marks.size &gt;= 5</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!ticket.earlyFiveClaimed &amp;&amp; ticket.marks.size &gt;= 5){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ticket.earlyFiveClaimed = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert(`${ticket.id} reached Early Five!`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Line: any row fully marked (i.e., all non-null cells in that row are marked)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let r=0;r&lt;3;r++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const needed = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let c=0;c&lt;9;c++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const val = ticket.grid[r][c];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(val !== null) needed.push(val);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const isComplete = needed.every(v=&gt;ticket.marks.has(v));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(isComplete &amp;&amp; !ticket.lineClaimedRows.has(r)){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ticket.lineClaimedRows.add(r);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert(`${ticket.id} completed Line ${r+1}!`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Full House</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// count of marked numbers equals 15</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!ticket.fullHouseClaimed &amp;&amp; ticket.marks.size &gt;= 15){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ticket.fullHouseClaimed = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert(`${ticket.id} completed Full House!`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderTickets();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* UI wiring */</p>
+<p class="p1">document.getElementById('genTickets').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const n = parseInt(document.getElementById('ticketCount').value) || 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>createTickets(Math.max(1,Math.min(12,n)));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// reset caller</p>
+<p class="p1"><span class="Apple-converted-space">  </span>startShuffle();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('startBtn').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>startShuffle();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>alert('Numbers shuffled. Press "Call Next" to call numbers.');</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('callBtn').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>callNext();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('resetBtn').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(confirm("Reset all (tickets, called numbers)?")){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tickets.length = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('ticketsContainer').innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>shufflePool = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>called = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('bigNumber').innerText = '—';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('calledList').innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('autoCall').addEventListener('click', async ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// auto call 5 numbers at ~1 sec interval (demo)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;5;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!shufflePool || shufflePool.length===0) break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>callNext();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>await new Promise(res=&gt;setTimeout(res, 900));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('clearMarks').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tickets.forEach(t=&gt;{ t.marks.clear(); t.earlyFiveClaimed=false; t.lineClaimedRows.clear(); t.fullHouseClaimed=false; });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderTickets();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* On load, create default tickets */</p>
+<p class="p1">startShuffle();</p>
+<p class="p1">createTickets(parseInt(document.getElementById('ticketCount').value) || 2);</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
